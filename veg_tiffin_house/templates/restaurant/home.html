@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block title %}Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container hero-grid">
+        <div class="hero-copy-block">
+            <h1>Order South Indian veg favorites with a smooth full stack checkout flow</h1>
+            <p class="hero-copy">
+                Browse authentic favorites like dosa, idly, vada, punugulu, full meals, curd rice, pulihora,
+                desserts, and snacks with login, cart, checkout, order history, and staff management.
+            </p>
+            <div class="hero-actions">
+                <a class="primary-button" href="{% url 'restaurant:menu_list' %}">Explore Menu</a>
+                {% if not request.user.is_authenticated %}
+                    <a class="secondary-button" href="{% url 'register' %}">Create Account</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-showcase">
+            <div class="hero-image-card">
+                <img
+                    class="hero-main-image"
+                    src="/static/images/menu/veg-full-meals.jpeg"
+                    alt="Traditional South Indian vegetarian full meals served on a banana leaf"
+                >
+                <div class="hero-image-overlay">
+                    <span class="hero-label">Signature Serving</span>
+                    <h3>Fresh tiffins, meals, snacks and sweets</h3>
+                    <p>Crafted with authentic South Indian flavors and a warm restaurant-style presentation.</p>
+                </div>
+            </div>
+            <div class="hero-stat-grid">
+                <div class="metric-card hero-stat-card">
+                    <span>Available Dishes</span>
+                    <strong>{{ stats.menu_count }}</strong>
+                </div>
+                <div class="metric-card hero-stat-card">
+                    <span>Average Price</span>
+                    <strong>Rs. {{ stats.avg_price|floatformat:2 }}</strong>
+                </div>
+                <div class="metric-card hero-stat-card">
+                    <span>Total Orders</span>
+                    <strong>{{ stats.orders_served }}</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Featured Items</span>
+                <h2>Popular veg favorites from the kitchen</h2>
+            </div>
+            <a href="{% url 'restaurant:menu_list' %}">See full menu</a>
+        </div>
+        <div class="card-grid">
+            {% for item in featured_items %}
+                <article class="food-card">
+                    <div class="image-frame">
+                        <img class="food-image" src="{{ item.display_image_url }}" alt="{{ item.name }}" loading="lazy">
+                    </div>
+                    <div class="food-card-body">
+                        <span class="category-pill">{{ item.get_category_display }}</span>
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="food-meta">
+                            <strong>Rs. {{ item.price|floatformat:2 }}</strong>
+                            <span>{{ item.prep_time_minutes }} mins</span>
+                        </div>
+                    </div>
+                </article>
+            {% empty %}
+                <p>No featured items yet. Run the seed command after migrations.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

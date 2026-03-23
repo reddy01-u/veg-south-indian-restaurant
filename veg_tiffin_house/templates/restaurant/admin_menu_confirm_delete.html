@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Menu Item | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="panel">
+            <span class="eyebrow">Admin Panel</span>
+            <h1>Delete {{ item.name }}?</h1>
+            <div class="cart-item-info">
+                <img class="thumb-image" src="{{ item.display_image_url }}" alt="{{ item.name }}">
+                <div>
+                    <p>This will remove the item from the customer menu and the custom admin panel.</p>
+                    <p class="muted-text">Existing orders will still keep their order item history.</p>
+                </div>
+            </div>
+            <form method="post" class="dashboard-actions">
+                {% csrf_token %}
+                <button type="submit" class="primary-button">Yes, Delete Item</button>
+                <a class="ghost-button" href="{% url 'restaurant:admin_menu_list' %}">Cancel</a>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

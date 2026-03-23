@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Menu | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Admin Panel</span>
+                <h1>Manage menu items</h1>
+            </div>
+            <div class="dashboard-actions">
+                <a class="primary-button" href="{% url 'restaurant:admin_menu_create' %}">Add New Item</a>
+                <a class="secondary-button" href="{% url 'restaurant:admin_order_list' %}">View Orders</a>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="table-wrapper">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Prep Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            <tr>
+                                <td><img class="table-thumbnail" src="{{ item.display_image_url }}" alt="{{ item.name }}"></td>
+                                <td>{{ item.name }}</td>
+                                <td>{{ item.get_category_display }}</td>
+                                <td>Rs. {{ item.price|floatformat:2 }}</td>
+                                <td>{{ item.prep_time_minutes }} mins</td>
+                                <td>
+                                    {% if item.is_available %}
+                                        <span class="category-pill">Available</span>
+                                    {% else %}
+                                        <span class="category-pill status-cancelled">Hidden</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a class="secondary-button" href="{% url 'restaurant:admin_menu_update' item.id %}">Edit</a>
+                                        <a class="ghost-button" href="{% url 'restaurant:admin_menu_delete' item.id %}">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="7">No menu items found. Add your first item.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

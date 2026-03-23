@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Cart | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Cart</span>
+                <h1>Your selected dishes</h1>
+            </div>
+        </div>
+
+        {% if cart.total_items %}
+            <div class="cart-layout">
+                <div class="panel">
+                    <form method="post" action="{% url 'restaurant:update_cart' %}">
+                        {% csrf_token %}
+                        <div class="cart-table">
+                            <div class="cart-row cart-head">
+                                <span>Item</span>
+                                <span>Quantity</span>
+                                <span>Price</span>
+                                <span>Action</span>
+                            </div>
+                            {% for item in cart.items.all %}
+                                <div class="cart-row">
+                                    <div class="cart-item-info">
+                                        <img class="thumb-image" src="{{ item.menu_item.display_image_url }}" alt="{{ item.menu_item.name }}">
+                                        <div>
+                                            <strong>{{ item.menu_item.name }}</strong>
+                                            <p class="muted-text">{{ item.menu_item.get_category_display }}</p>
+                                            <p class="muted-text">Rs. {{ item.menu_item.price|floatformat:2 }} each</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="qty-stepper compact-stepper" data-qty-stepper>
+                                            <button class="qty-button" type="button" data-step="-1" aria-label="Decrease quantity">-</button>
+                                            <input class="qty-input" type="number" name="quantity_{{ item.id }}" value="{{ item.quantity }}" min="0" max="20">
+                                            <button class="qty-button" type="button" data-step="1" aria-label="Increase quantity">+</button>
+                                        </div>
+                                    </div>
+                                    <div>Rs. {{ item.total_price|floatformat:2 }}</div>
+                                    <div>
+                                        <button class="ghost-button" type="submit" formaction="{% url 'restaurant:remove_from_cart' item.id %}" data-confirm="Remove {{ item.menu_item.name }} from the cart?">
+                                            Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="primary-button">Update Cart</button>
+                    </form>
+                </div>
+
+                <aside class="panel summary-card">
+                    <h3>Price Details</h3>
+                    <p class="muted-text">Delivery is free for orders above Rs. 300.</p>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong>Rs. {{ totals.subtotal|floatformat:2 }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Delivery Fee</span>
+                        <strong>Rs. {{ totals.delivery_fee|floatformat:2 }}</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>GST (5%)</span>
+                        <strong>Rs. {{ totals.gst_amount|floatformat:2 }}</strong>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total</span>
+                        <strong>Rs. {{ totals.total_amount|floatformat:2 }}</strong>
+                    </div>
+                    <a class="primary-button full-width" href="{% url 'restaurant:checkout' %}">Proceed to Checkout</a>
+                </aside>
+            </div>
+        {% else %}
+            <div class="empty-card">
+                <h3>Your cart is empty</h3>
+                <p>Add your favorite tiffins, snacks, and meals to continue.</p>
+                <a class="primary-button" href="{% url 'restaurant:menu_list' %}">Browse Menu</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

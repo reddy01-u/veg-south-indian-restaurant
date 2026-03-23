@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Detail | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Order Summary</span>
+                <h1>Order #{{ order.id }}</h1>
+            </div>
+            <span class="category-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
+        </div>
+
+        <div class="checkout-layout">
+            <div class="panel">
+                <h3>Delivery Details</h3>
+                <p><strong>Name:</strong> {{ order.full_name }}</p>
+                <p><strong>Username:</strong> {{ order.user.username }}</p>
+                <p><strong>Phone:</strong> {{ order.phone }}</p>
+                <p><strong>Address:</strong> {{ order.address }}</p>
+                <p><strong>Payment:</strong> {{ order.get_payment_method_display }}</p>
+                {% if order.note %}
+                    <p><strong>Note:</strong> {{ order.note }}</p>
+                {% endif %}
+                <p><strong>Placed on:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+                {% if request.user.is_staff and status_form %}
+                    <div class="status-panel">
+                        <h3>Admin Controls</h3>
+                        <form method="post" action="{% url 'restaurant:admin_order_status_update' order.id %}" class="status-form">
+                            {% csrf_token %}
+                            <label class="form-label" for="{{ status_form.status.id_for_label }}">Update Status</label>
+                            {{ status_form.status }}
+                            <button type="submit" class="primary-button">Save Status</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="panel summary-card">
+                <h3>Billing Summary</h3>
+                {% for item in order.items.all %}
+                    <div class="summary-line">
+                        <span>{{ item.menu_item_name }} x {{ item.quantity }}</span>
+                        <strong>Rs. {{ item.line_total|floatformat:2 }}</strong>
+                    </div>
+                {% endfor %}
+                <hr>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong>Rs. {{ order.subtotal|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery Fee</span>
+                    <strong>Rs. {{ order.delivery_fee|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line">
+                    <span>GST</span>
+                    <strong>Rs. {{ order.gst_amount|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Total Paid</span>
+                    <strong>Rs. {{ order.total_amount|floatformat:2 }}</strong>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

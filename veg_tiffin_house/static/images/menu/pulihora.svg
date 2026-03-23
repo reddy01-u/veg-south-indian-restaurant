@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6e28a"/><stop offset="100%" stop-color="#d4a42f"/></linearGradient></defs>
+  <rect width="640" height="420" rx="28" fill="url(#g)"/>
+  <ellipse cx="320" cy="208" rx="190" ry="116" fill="#fff8ef"/>
+  <ellipse cx="320" cy="210" rx="140" ry="84" fill="#d8b12c"/>
+  <circle cx="270" cy="188" r="9" fill="#8c4f1d"/><circle cx="304" cy="217" r="9" fill="#8c4f1d"/><circle cx="351" cy="181" r="9" fill="#8c4f1d"/><circle cx="387" cy="219" r="9" fill="#8c4f1d"/>
+  <text x="320" y="326" text-anchor="middle" font-size="34" font-family="Georgia,serif" fill="#6a4715">PULIHORA</text>
+  <text x="320" y="360" text-anchor="middle" font-size="20" font-family="Trebuchet MS,sans-serif" fill="#5f6c58">tamarind rice with peanuts and spice</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3d29a"/><stop offset="100%" stop-color="#ce7326"/></linearGradient></defs>
+  <rect width="640" height="420" rx="28" fill="url(#g)"/>
+  <ellipse cx="320" cy="210" rx="188" ry="116" fill="#fff8ef"/>
+  <path d="M234 232 C236 172, 300 152, 320 208 C340 164, 404 174, 406 230 C392 254, 264 258, 234 232 Z" fill="#9a551d"/>
+  <path d="M420 190 C445 192, 462 210, 456 230 C448 250, 424 255, 406 244 C390 232, 394 199, 420 190 Z" fill="#5e9c3d"/>
+  <text x="320" y="326" text-anchor="middle" font-size="34" font-family="Georgia,serif" fill="#5a3415">PAKODA</text>
+  <text x="320" y="360" text-anchor="middle" font-size="20" font-family="Trebuchet MS,sans-serif" fill="#5f6c58">onion pakoda with fried chilli</text>
+</svg>

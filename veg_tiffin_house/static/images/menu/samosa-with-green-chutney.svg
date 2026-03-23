@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f5dfb8"/><stop offset="100%" stop-color="#d69047"/></linearGradient></defs>
+  <rect width="640" height="420" rx="28" fill="url(#g)"/>
+  <ellipse cx="320" cy="210" rx="188" ry="116" fill="#fff8ef"/>
+  <path d="M246 250 L308 150 L370 250 Z" fill="#b76f28"/>
+  <path d="M328 250 L390 152 L452 250 Z" fill="#cb8540"/>
+  <circle cx="216" cy="226" r="28" fill="#6fa04b"/>
+  <text x="320" y="326" text-anchor="middle" font-size="32" font-family="Georgia,serif" fill="#5a3415">SAMOSA</text>
+  <text x="320" y="360" text-anchor="middle" font-size="20" font-family="Trebuchet MS,sans-serif" fill="#5f6c58">golden samosas with green chutney</text>
+</svg>

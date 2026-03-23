@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Annapurna Veg Tiffins{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-shell">
+            <a class="brand" href="{% url 'restaurant:home' %}">
+                <span class="brand-mark">AV</span>
+                <span>
+                    <strong>Annapurna Veg Tiffins</strong>
+                    <small>Veg South Indian Restaurant Ordering System</small>
+                </span>
+            </a>
+            <nav class="site-nav">
+                <a href="{% url 'restaurant:home' %}">Home</a>
+                <a href="{% url 'restaurant:menu_list' %}">Menu</a>
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'restaurant:order_list' %}">My Orders</a>
+                    <a href="{% url 'restaurant:cart_detail' %}">Cart ({{ cart_item_count }})</a>
+                    {% if request.user.is_staff %}
+                        <a href="{% url 'restaurant:dashboard' %}">Dashboard</a>
+                        <a href="{% url 'restaurant:admin_menu_list' %}">Manage Menu</a>
+                    {% endif %}
+                    <form method="post" action="{% url 'logout' %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="ghost-button">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a class="cta-link" href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <div class="container">
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for message in messages %}
+                        <div class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>Annapurna Veg Tiffins</h4>
+                <p>Semester project demo inspired by Swiggy and Zomato, focused only on South Indian vegetarian tiffin items.</p>
+            </div>
+            <div>
+                <h4>Highlights</h4>
+                <p>Authentication, authorization, REST API, cart, checkout, order summary, custom admin management, and Django admin.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Checkout</span>
+                <h1>Confirm delivery and payment</h1>
+            </div>
+        </div>
+
+        <div class="checkout-layout">
+            <div class="panel">
+                <form method="post" class="stack-form">
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div>
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% for error in field.errors %}
+                                <p class="form-error">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="primary-button">Place Order</button>
+                </form>
+            </div>
+
+            <aside class="panel summary-card">
+                <h3>Order Summary</h3>
+                {% for item in cart.items.all %}
+                    <div class="summary-line">
+                        <div class="summary-item">
+                            <img class="summary-thumb" src="{{ item.menu_item.display_image_url }}" alt="{{ item.menu_item.name }}">
+                            <span>{{ item.menu_item.name }} x {{ item.quantity }}</span>
+                        </div>
+                        <strong>Rs. {{ item.total_price|floatformat:2 }}</strong>
+                    </div>
+                {% endfor %}
+                <hr>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong>Rs. {{ totals.subtotal|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery Fee</span>
+                    <strong>Rs. {{ totals.delivery_fee|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line">
+                    <span>GST</span>
+                    <strong>Rs. {{ totals.gst_amount|floatformat:2 }}</strong>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Grand Total</span>
+                    <strong>Rs. {{ totals.total_amount|floatformat:2 }}</strong>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

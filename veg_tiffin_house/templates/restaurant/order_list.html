@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Orders</span>
+                <h1>Past and current orders</h1>
+            </div>
+        </div>
+
+        <div class="card-grid">
+            {% for order in orders %}
+                <article class="panel order-card">
+                    <div class="food-topline">
+                        <span class="category-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
+                        <span class="muted-text">{{ order.created_at|date:"d M Y, h:i A" }}</span>
+                    </div>
+                    <h3>Order #{{ order.id }}</h3>
+                    <p>{{ order.total_items }} item{{ order.total_items|pluralize }} ordered</p>
+                    <div class="food-meta">
+                        <strong>Rs. {{ order.total_amount|floatformat:2 }}</strong>
+                        <a href="{% url 'restaurant:order_detail' order.id %}">View Details</a>
+                    </div>
+                    <p class="muted-text">Payment: {{ order.get_payment_method_display }}</p>
+                </article>
+            {% empty %}
+                <div class="empty-card">
+                    <h3>No orders yet</h3>
+                    <p>Once you place an order, the summary will appear here.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

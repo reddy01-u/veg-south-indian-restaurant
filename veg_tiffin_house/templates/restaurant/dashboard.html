@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Dashboard | Annapurna Veg Tiffins{% endblock %}
+
+{% block content %}
+<section class="section-block">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">Authorization Demo</span>
+                <h1>Staff dashboard</h1>
+            </div>
+            <p class="muted-text">Only admin or staff users can access this page.</p>
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <span>Menu Items</span>
+                <strong>{{ menu_items_count }}</strong>
+            </div>
+            <div class="metric-card">
+                <span>Total Orders</span>
+                <strong>{{ total_orders }}</strong>
+            </div>
+            <div class="metric-card">
+                <span>Pending Orders</span>
+                <strong>{{ pending_orders }}</strong>
+            </div>
+            <div class="metric-card">
+                <span>Total Revenue</span>
+                <strong>Rs. {{ total_revenue|floatformat:2 }}</strong>
+            </div>
+            <div class="metric-card">
+                <span>Average Order Value</span>
+                <strong>Rs. {{ avg_order_value|floatformat:2 }}</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-actions">
+            <a class="primary-button" href="{% url 'restaurant:admin_menu_list' %}">Manage Menu Items</a>
+            <a class="secondary-button" href="{% url 'restaurant:admin_order_list' %}">View All Orders</a>
+            <a class="ghost-button" href="/admin/">Open Django Admin</a>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Recent Orders</h3>
+                <div class="table-wrapper">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Customer</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr>
+                                    <td><a href="{% url 'restaurant:order_detail' order.id %}">#{{ order.id }}</a></td>
+                                    <td>{{ order.full_name }}</td>
+                                    <td><span class="category-pill status-{{ order.status }}">{{ order.get_status_display }}</span></td>
+                                    <td>Rs. {{ order.total_amount|floatformat:2 }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="4">No orders available yet.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Top Ordered Items</h3>
+                <div class="top-item-list">
+                    {% for item in top_items %}
+                        <div class="summary-line">
+                            <span>{{ item.menu_item_name }}</span>
+                            <strong>{{ item.total_qty }} sold</strong>
+                        </div>
+                    {% empty %}
+                        <p>No sales data yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
