@@ -1,6 +1,6 @@
 # Veg South Indian Restaurant Ordering System
 
-This is a full stack Django project for a 4th semester Python submission. The restaurant brand in the app is **Annapurna Veg Tiffins**, and the system is designed like a simplified Swiggy or Zomato style ordering flow for **South Indian vegetarian tiffin items only**.
+This is a full stack Django project for a 4th semester Python submission. The restaurant brand in the app is **Kitchen Delight**, and the system is designed like a simplified Swiggy or Zomato style ordering flow for **South Indian vegetarian tiffin items only**.
 
 ## Features
 

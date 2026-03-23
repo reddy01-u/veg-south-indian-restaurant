@@ -44,5 +44,5 @@ class OrderAdmin(admin.ModelAdmin):
     inlines = [OrderItemInline]
 
 
-admin.site.site_header = "Annapurna Veg Tiffins Admin"
-admin.site.site_title = "Annapurna Veg Tiffins"
+admin.site.site_header = "Kitchen Delight Admin"
+admin.site.site_title = "Kitchen Delight"

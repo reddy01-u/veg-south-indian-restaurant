@@ -1,4 +1,4 @@
--- Veg South Indian Restaurant Ordering System
+-- Kitchen Delight - Veg South Indian Restaurant Ordering System
 -- SQLite schema reference for the main application tables.
 -- Users are stored in Django's built-in auth_user table.
 
